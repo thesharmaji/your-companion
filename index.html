@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavvs 🌙 - Your Adorable Period Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Animation -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content cute-modal">
+            <div class="mascot-intro">
+                <div class="mascot-avatar big bouncing">🌙</div>
+                <div class="cute-sparkles">✨💕✨</div>
+                <h2>Hi sweetie! I'm Luna 🌸</h2>
+                <p class="cute-text">Your most caring period companion in Kavvs app! I'm here to shower you with love, support, and endless cuddles through every moment! 🦋💕</p>
+                <div class="cute-divider">🌸🌿🌸</div>
+            </div>
+            <button class="btn btn--primary cute-btn" onclick="requestNotifications()">
+                <span class="btn-sparkle">✨</span>
+                Let's Be BFFs! 
+                <span class="btn-sparkle">✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Permission Modal -->
+    <div id="notificationModal" class="modal hidden">
+        <div class="modal-content cute-modal">
+            <div class="mascot-avatar medium bouncing">🌙</div>
+            <h3>Stay Connected with Kavvs! 💌</h3>
+            <p class="cute-text">I'd love to send you the most gentle, loving messages throughout your day! Think of them as little digital hugs! 🤗💕</p>
+            <div class="notification-benefits">
+                <div class="benefit cute-benefit">🌸 Sweet period reminders & prep hugs</div>
+                <div class="benefit cute-benefit">💧 Gentle hydration check-ins with love</div>
+                <div class="benefit cute-benefit">✨ Daily affirmations & confidence boosts</div>
+                <div class="benefit cute-benefit">🆘 Emergency comfort when you need hugs</div>
+            </div>
+            <button class="btn btn--primary cute-btn" onclick="enableNotifications()">
+                <span class="btn-heart">💕</span>
+                Yes! Send me love! 
+                <span class="btn-heart">💕</span>
+            </button>
+            <button class="btn btn--secondary cute-btn-alt" onclick="skipNotifications()">Maybe later, Luna 🦋</button>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal hidden">
+        <div class="modal-content certificate-modal">
+            <div class="modal-header">
+                <h3 class="cute-certificate-title">🎉 Congratulations, Period Warrior! 🎉</h3>
+                <button class="close-btn cute-close-btn" onclick="closeModal('certificateModal')">&times;</button>
+            </div>
+            <div class="certificate-content">
+                <div class="mascot-avatar medium bouncing">🌙</div>
+                <p class="cute-text">You've completed your Period Education Journey with Kavvs! 🌸✨</p>
+                <div class="form-group cute-form-group">
+                    <label class="form-label cute-label">Enter your beautiful name:</label>
+                    <input type="text" id="certificateName" class="form-control cute-input" placeholder="Your name here ✨">
+                </div>
+                <button class="btn btn--primary cute-btn" onclick="generateCertificate()">Generate My Certificate! 🎓</button>
+                
+                <div class="certificate-preview" id="certificatePreview" style="display: none;">
+                    <div class="certificate-design" id="certificateDesign">
+                        <div class="certificate-border">
+                            <div class="certificate-header">
+                                <div class="luna-logo">🌙</div>
+                                <h2>Kavvs Period Education Certificate</h2>
+                                <p class="subtitle">Certified Period Awareness Advocate</p>
+                            </div>
+                            <div class="certificate-body">
+                                <p class="certificate-text">This certifies that</p>
+                                <h3 class="certificate-name" id="certificateNameDisplay"></h3>
+                                <p class="certificate-description">has successfully completed the Period Education Journey and is now equipped with knowledge to break taboos and support menstrual wellness in India.</p>
+                                <div class="certificate-skills">
+                                    <p><strong>Certified in:</strong></p>
+                                    <ul>
+                                        <li>Understanding menstrual health and hygiene</li>
+                                        <li>Recognizing normal vs concerning symptoms</li>
+                                        <li>Supporting others with period knowledge</li>
+                                        <li>Breaking cultural taboos around menstruation</li>
+                                    </ul>
+                                </div>
+                                <div class="certificate-footer">
+                                    <div class="signature-section">
+                                        <p class="signature">Kavya Sharma</p>
+                                        <p class="signature-title">Creator & Full Stack Developer</p>
+                                        <p class="app-name">Kavvs App</p>
+                                    </div>
+                                    <div class="date-section">
+                                        <p class="certificate-date"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="certificate-actions">
+                        <button class="btn btn--primary cute-btn" onclick="downloadCertificate()">📥 Download Certificate</button>
+                        <p class="share-message">🇮🇳 Help make India period-educated! Share your knowledge and support others! 🌸</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <header class="app-header cute-header">
+            <div class="header-content">
+                <div class="mascot-header">
+                    <div class="mascot-avatar small bouncing" id="headerMascot">🌙</div>
+                    <div class="header-text">
+                        <h1>Kavvs Love Space 💕</h1>
+                        <p class="tagline">Where periods get celebrated! 🌸</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn cute-icon-btn" onclick="showSettings()" title="Settings">
+                        <span class="sparkle">✨</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="main-nav cute-nav">
+            <button class="nav-tab active cute-tab" data-tab="chat">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </button>
+            <button class="nav-tab cute-tab" data-tab="learn">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Learn</span>
+            </button>
+            <button class="nav-tab cute-tab" data-tab="comfort">
+                <span class="nav-icon">🤗</span>
+                <span class="nav-label">Comfort</span>
+            </button>
+            <button class="nav-tab cute-tab" data-tab="treats">
+                <span class="nav-icon">🍫</span>
+                <span class="nav-label">Treats</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Section -->
+            <section id="chat-section" class="content-section active">
+                <div class="chat-container cute-chat">
+                    <div id="chat-messages" class="chat-messages">
+                        <!-- Messages will be dynamically added here -->
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="quick-replies" id="quickReplies">
+                            <button class="quick-reply cute-quick-reply" onclick="sendQuickReply('good')">I'm feeling amazing! 🌟</button>
+                            <button class="quick-reply cute-quick-reply" onclick="sendQuickReply('okay')">I'm okay today 🦋</button>
+                            <button class="quick-reply cute-quick-reply" onclick="sendQuickReply('rough')">Having a tough day 🥺</button>
+                            <button class="quick-reply cute-quick-reply" onclick="sendQuickReply('love')">Send me love! 💕</button>
+                        </div>
+                        <div class="input-container">
+                            <input type="text" id="chatInput" class="cute-input" placeholder="Tell Luna how you're feeling... 💕" maxlength="200">
+                            <button id="sendButton" class="send-btn cute-send-btn" onclick="sendMessage()">
+                                <span class="send-heart">💕</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learn Section -->
+            <section id="learn-section" class="content-section">
+                <div class="learn-container cute-container">
+                    <h2 class="section-title cute-title">Period Wisdom 🌸📚</h2>
+                    
+                    <!-- Period Basics Category -->
+                    <div class="learn-category cute-card">
+                        <h3 class="cute-subtitle">🌍 Amazing Period Facts</h3>
+                        <div class="fact-grid">
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('periods-normal')">
+                                <span class="fact-icon">🌸</span>
+                                <div class="fact-content">
+                                    <h4>Periods are totally normal!</h4>
+                                    <p>About half the world's population menstruates - you're part of an amazing sisterhood! 💕</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('body-incredible')">
+                                <span class="fact-icon">✨</span>
+                                <div class="fact-content">
+                                    <h4>Your body is incredible!</h4>
+                                    <p>Every month, your uterus creates a cozy lining - that's your body preparing to nurture life! Amazing! 🦋</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('periods-unique')">
+                                <span class="fact-icon">🌈</span>
+                                <div class="fact-content">
+                                    <h4>Every period is unique!</h4>
+                                    <p>Light, heavy, 3 days, 7 days - every period is different and perfectly valid! 🎨</p>
+                                </div>
+                            </div>
+
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('first-period')">
+                                <span class="fact-icon">🌱</span>
+                                <div class="fact-content">
+                                    <h4>First Period Guide</h4>
+                                    <p>Everything you need to know about your first menstrual experience! 🌸</p>
+                                </div>
+                            </div>
+
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('period-colors')">
+                                <span class="fact-icon">🎨</span>
+                                <div class="fact-content">
+                                    <h4>Period Colors Explained</h4>
+                                    <p>What different period colors mean for your health! 🩸</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nutrition Category -->
+                    <div class="learn-category cute-card">
+                        <h3 class="cute-subtitle">🥗 Nutrition & Foods</h3>
+                        <div class="fact-grid">
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('foods-help')">
+                                <span class="fact-icon">🍫</span>
+                                <div class="fact-content">
+                                    <h4>Foods that help periods</h4>
+                                    <p>Dark chocolate, bananas, and leafy greens can ease your symptoms! 🌿</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('foods-avoid')">
+                                <span class="fact-icon">🚫</span>
+                                <div class="fact-content">
+                                    <h4>Foods to limit</h4>
+                                    <p>Too much salt, caffeine, and processed foods can worsen symptoms! ⚠️</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('hydration')">
+                                <span class="fact-icon">💧</span>
+                                <div class="fact-content">
+                                    <h4>Stay hydrated!</h4>
+                                    <p>Water and herbal teas can reduce bloating and cramps! 🫖</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Myth Busting Category -->
+                    <div class="learn-category cute-card">
+                        <h3 class="cute-subtitle">🔥 Myth Busting Time!</h3>
+                        <div class="myth-cards">
+                            <div class="myth-card cute-myth" onclick="openFactModal('exercise-myth')">
+                                <span class="myth-icon">💪</span>
+                                <div class="myth-content">
+                                    <p class="myth-text"><strong>Myth:</strong> "You can't exercise during periods"</p>
+                                    <p class="truth-text"><strong>Truth:</strong> Gentle movement can actually help with cramps! Listen to your body and do what feels good! 🏃‍♀️</p>
+                                </div>
+                            </div>
+                            
+                            <div class="myth-card cute-myth" onclick="openFactModal('shame-myth')">
+                                <span class="myth-icon">✨</span>
+                                <div class="myth-content">
+                                    <p class="myth-text"><strong>Myth:</strong> "Periods are 'dirty' or shameful"</p>
+                                    <p class="truth-text"><strong>Truth:</strong> Periods are natural, healthy, and nothing to be ashamed of! You're experiencing something perfectly normal! 🌸</p>
+                                </div>
+                            </div>
+
+                            <div class="myth-card cute-myth" onclick="openFactModal('temple-myth')">
+                                <span class="myth-icon">🏛️</span>
+                                <div class="myth-content">
+                                    <p class="myth-text"><strong>Myth:</strong> "Can't enter temples during periods"</p>
+                                    <p class="truth-text"><strong>Truth:</strong> This is a cultural taboo with no scientific basis. Your spirituality isn't affected by your biology! 🙏</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hygiene & Safety -->
+                    <div class="learn-category cute-card">
+                        <h3 class="cute-subtitle">🚿 Hygiene & Safety</h3>
+                        <div class="fact-grid">
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('pad-safety')">
+                                <span class="fact-icon">🩹</span>
+                                <div class="fact-content">
+                                    <h4>Pad Usage & Safety</h4>
+                                    <p>Change every 3-4 hours to stay fresh and prevent infections! 🌸</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('menstrual-cups')">
+                                <span class="fact-icon">🏆</span>
+                                <div class="fact-content">
+                                    <h4>Menstrual Cups Guide</h4>
+                                    <p>Eco-friendly, cost-effective, and safe alternative to pads! 🌱</p>
+                                </div>
+                            </div>
+                            
+                            <div class="fact-card cute-fact-card" onclick="openFactModal('warning-signs')">
+                                <span class="fact-icon">🏥</span>
+                                <div class="fact-content">
+                                    <h4>When to see a doctor</h4>
+                                    <p>Know the warning signs that need medical attention! ⚠️</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comfort Section -->
+            <section id="comfort-section" class="content-section">
+                <div class="comfort-container cute-container">
+                    <h2 class="section-title cute-title">Comfort Cocoon 🤗✨</h2>
+                    
+                    <div class="comfort-tools">
+                        <div class="comfort-tool cute-tool" onclick="startBreathingExercise()">
+                            <div class="tool-icon">🐨</div>
+                            <div class="tool-content">
+                                <h3>Breathing Buddies</h3>
+                                <p>Gentle breathing exercises with cute animal guides! 🦋</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comfort-tool cute-tool" onclick="showAffirmations()">
+                            <div class="tool-icon">🌻</div>
+                            <div class="tool-content">
+                                <h3>Affirmation Garden</h3>
+                                <p>Beautiful self-love reminders to bloom your confidence! ✨</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comfort-tool cute-tool" onclick="showSelfCare()">
+                            <div class="tool-icon">🦋</div>
+                            <div class="tool-content">
+                                <h3>Self-Care Butterfly</h3>
+                                <p>Cozy self-care ideas for ultimate comfort! 💕</p>
+                            </div>
+                        </div>
+                        
+                        <div class="comfort-tool cute-tool emergency-tool" onclick="showEmergencyHug()">
+                            <div class="tool-icon">🤗</div>
+                            <div class="tool-content">
+                                <h3>Emergency Hug</h3>
+                                <p>Instant comfort for tough moments! 💖</p>
+                            </div>
+                        </div>
+
+                        <div class="comfort-tool cute-tool" onclick="showYogaPoses()">
+                            <div class="tool-icon">🧘‍♀️</div>
+                            <div class="tool-content">
+                                <h3>Period Yoga Studio</h3>
+                                <p>Gentle yoga poses to ease cramps and tension! 🕯️</p>
+                            </div>
+                        </div>
+
+                        <div class="comfort-tool cute-tool" onclick="showCrisisSupport()">
+                            <div class="tool-icon">🆘</div>
+                            <div class="tool-content">
+                                <h3>Crisis Support</h3>
+                                <p>Professional resources and helplines in India! 📞</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Treats Section -->
+            <section id="treats-section" class="content-section">
+                <div class="treats-container cute-container">
+                    <h2 class="section-title cute-title">Treat Yourself Palace 🍫👑</h2>
+                    
+                    <div class="treats-collection">
+                        <div class="treat-item cute-treat" onclick="unlockTreat('chocolate')">
+                            <div class="treat-icon">🍫</div>
+                            <div class="treat-content">
+                                <h3>Chocolate Permission Slip</h3>
+                                <p>Official permission to enjoy all the chocolate you want! Doctor's orders! 💕</p>
+                            </div>
+                        </div>
+                        
+                        <div class="treat-item cute-treat" onclick="unlockTreat('bath')">
+                            <div class="treat-icon">🛁</div>
+                            <div class="treat-content">
+                                <h3>Bubble Bath Certificate</h3>
+                                <p>You've earned the most luxurious, relaxing bath ever! ✨</p>
+                            </div>
+                        </div>
+                        
+                        <div class="treat-item cute-treat" onclick="unlockTreat('cozy')">
+                            <div class="treat-icon">🧸</div>
+                            <div class="treat-content">
+                                <h3>Cozy Day Pass</h3>
+                                <p>Permission to stay in pajamas and do absolutely nothing! 🌙</p>
+                            </div>
+                        </div>
+                        
+                        <div class="treat-item cute-treat" onclick="unlockTreat('icecream')">
+                            <div class="treat-icon">🍦</div>
+                            <div class="treat-content">
+                                <h3>Ice Cream License</h3>
+                                <p>Official license to eat ice cream for emotional support! 🎉</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer with Credit -->
+        <footer class="app-footer cute-footer">
+            <div class="credit">
+                <p>💕 Designed with infinite love by <strong>Kavya Sharma</strong> 💕</p>
+                <p class="design-note">Kavvs - Creating digital safe spaces where periods are celebrated, not hidden. This companion believes every person who menstruates deserves unconditional support, accurate information, and gentle reminders of their inherent worth. 🌸✨</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Fact Detail Modal -->
+    <div id="factModal" class="modal hidden">
+        <div class="modal-content fact-modal">
+            <div class="modal-header">
+                <h3 id="factModalTitle">Fact Title</h3>
+                <button class="close-btn cute-close-btn" onclick="closeModal('factModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="fact-icon-large" id="factModalIcon">🌸</div>
+                <div class="fact-detail-content" id="factModalContent">
+                    <p>Detailed fact content will appear here...</p>
+                </div>
+                <div class="fact-tips" id="factModalTips">
+                    <h4>💡 Did you know?</h4>
+                    <ul id="factModalTipsList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Modal -->
+    <div id="breathingModal" class="modal hidden">
+        <div class="modal-content cute-modal">
+            <h2>Let's Breathe Together 🐨💕</h2>
+            <div class="breathing-guide">
+                <div id="breathCircle" class="breath-circle cute-breath-circle">
+                    <span id="breathInstruction" class="breath-text">Breathe with Luna 🌙</span>
+                </div>
+                <div class="breathing-controls">
+                    <button class="btn btn--primary cute-btn" onclick="startBreathing()">Start Breathing 🦋</button>
+                    <button class="btn btn--secondary cute-btn-alt" onclick="stopBreathingExercise()">All Better! ✨</button>
+                </div>
+            </div>
+            <button class="modal-close cute-close-btn" onclick="closeModal('breathingModal')">Close 💕</button>
+        </div>
+    </div>
+
+    <!-- Emergency Hug Modal -->
+    <div id="emergencyModal" class="modal hidden">
+        <div class="modal-content cute-modal emergency-modal">
+            <div class="emergency-hug">
+                <div class="giant-hug">🤗</div>
+                <h2>The Biggest Hug Ever! 💕</h2>
+                <p class="hug-message">You're not alone, beautiful soul. This moment will pass, and you are so much stronger than you know. Take a deep breath with me. 🌸</p>
+                <div class="hug-actions">
+                    <button class="btn btn--primary cute-btn" onclick="startBreathingExercise()">Breathe with Luna 🦋</button>
+                    <button class="btn btn--secondary cute-btn-alt" onclick="closeModal('emergencyModal')">I'm Okay Now 💖</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
